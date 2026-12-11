@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fold vs lab: BRCA1</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#222}
+table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border-bottom:1px solid #ddd;padding:.4rem;text-align:left;font-size:14px}
+.ci{color:#777;font-size:12px}img{max-width:100%}code{font-size:13px}.note{background:#f5f5f0;padding:.6rem 1rem;border-left:3px solid #aaa}
+</style></head><body>
+<h1>Fold vs lab: do cheap predictions match what broke BRCA1 in the lab?</h1>
+<p>BRCA1 is a gene that repairs broken DNA. When it stops working, tumours lose a repair pathway
+(homologous recombination). In 2018, Findlay and colleagues edited 2,803 single-letter
+changes into BRCA1's coding regions in human cells and measured which ones killed its function.
+I used their 2,086 missense changes (ones that swap one amino acid) as ground truth
+and asked how well three quick predictors rank them.</p>
+<p class=note>All numbers on this page come from <code>python run.py</code> on public data. AUROC: 1.0 means the
+predictor ranks every broken variant above every working one; 0.5 is a coin flip. Brackets are 95% bootstrap intervals.</p>
+<table><tr><th>Variants</th><th>n</th><th>AlphaFold confidence (pLDDT)</th><th>AlphaMissense</th><th>BLOSUM62 (negated)</th></tr><tr><td>all missense, FUNC vs LOF</td><td>1917 (441 broken)</td><td>0.690 <span class=ci>(0.66–0.72)</span></td><td>0.900 <span class=ci>(0.88–0.92)</span></td><td>0.701 <span class=ci>(0.67–0.73)</span></td></tr><tr><td>RING (1-109)</td><td>585 (147 broken)</td><td>0.634 <span class=ci>(0.58–0.69)</span></td><td>0.887 <span class=ci>(0.85–0.92)</span></td><td>0.753 <span class=ci>(0.71–0.79)</span></td></tr><tr><td>BRCT (1642-1855)</td><td>1265 (294 broken)</td><td>0.757 <span class=ci>(0.72–0.79)</span></td><td>0.907 <span class=ci>(0.89–0.93)</span></td><td>0.676 <span class=ci>(0.64–0.71)</span></td></tr><tr><td>missense, FUNC vs LOF, low-RNA LOF removed</td><td>1827 (351 broken)</td><td>0.714 <span class=ci>(0.68–0.74)</span></td><td>0.935 <span class=ci>(0.92–0.95)</span></td><td>0.719 <span class=ci>(0.69–0.74)</span></td></tr></table>
+<img src="domains.png" alt="Lab function scores per residue with AlphaFold confidence overlaid">
+<h2>Where the best predictor misses</h2>
+<p>AlphaMissense calls 35 of the 441 lab-broken missense variants "likely benign".
+27 of those 35 also cut BRCA1's RNA to under half of normal, compared with
+90 of all 441 broken missense variants.
+Low RNA points to a splicing problem, which a model that only looks at the protein can't see.
+It also flags 321 of 1476 working variants as "likely pathogenic".
+The lowest-scored misses:</p>
+<ul><li><code>R1670K (c.5009G>A, AM 0.08, RNA -0.65)</code></li><li><code>A1823T (c.5467G>A, AM 0.08, RNA -2.11)</code></li><li><code>D1818G (c.5453A>G, AM 0.08, RNA -4.43)</code></li><li><code>E1682K (c.5044G>A, AM 0.08, RNA -3.92)</code></li><li><code>M1663K (c.4988T>A, AM 0.09, RNA -1.19)</code></li><li><code>M1663R (c.4988T>G, AM 0.09, RNA -2.41)</code></li><li><code>I1824M (c.5472T>G, AM 0.09, RNA -2.33)</code></li><li><code>A1823S (c.5467G>T, AM 0.10, RNA -4.15)</code></li><li><code>A1693V (c.5078C>T, AM 0.10, RNA -2.19)</code></li><li><code>A1693S (c.5077G>T, AM 0.10, RNA -2.33)</code></li></ul>
+<p>Data: MaveDB urn:mavedb:00000097-0-2 (CC0), AlphaFold DB P38398 v6, AlphaMissense via AlphaFold DB, RefSeq NM_007294.3.</p>
+</body></html>

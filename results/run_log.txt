@@ -1,0 +1,265 @@
+{
+  "inputs": {
+    "coding_snvs": 2803,
+    "by_kind": {
+      "missense": 2086,
+      "synonymous": 579,
+      "nonsense": 138
+    },
+    "missense": 2086,
+    "missense_by_class": {
+      "FUNC": 1476,
+      "LOF": 441,
+      "INT": 169
+    },
+    "cutoffs": {
+      "FUNC_above": -0.748,
+      "LOF_below": -1.328
+    },
+    "residues_covered": 326,
+    "missense_by_domain": {
+      "BRCT (1642-1855)": 1363,
+      "RING (1-109)": 651,
+      "other": 72
+    }
+  },
+  "all": {
+    "subset": "all missense, FUNC vs LOF",
+    "n": 1917,
+    "n_lof": 441,
+    "predictors": {
+      "AlphaFold confidence (pLDDT)": {
+        "auroc": 0.69,
+        "ci95": [
+          0.663,
+          0.718
+        ]
+      },
+      "AlphaMissense": {
+        "auroc": 0.9,
+        "ci95": [
+          0.883,
+          0.917
+        ]
+      },
+      "BLOSUM62 (negated)": {
+        "auroc": 0.701,
+        "ci95": [
+          0.674,
+          0.726
+        ]
+      }
+    }
+  },
+  "by_domain": [
+    {
+      "subset": "RING (1-109)",
+      "n": 585,
+      "n_lof": 147,
+      "predictors": {
+        "AlphaFold confidence (pLDDT)": {
+          "auroc": 0.634,
+          "ci95": [
+            0.579,
+            0.686
+          ]
+        },
+        "AlphaMissense": {
+          "auroc": 0.887,
+          "ci95": [
+            0.853,
+            0.916
+          ]
+        },
+        "BLOSUM62 (negated)": {
+          "auroc": 0.753,
+          "ci95": [
+            0.708,
+            0.794
+          ]
+        }
+      }
+    },
+    {
+      "subset": "BRCT (1642-1855)",
+      "n": 1265,
+      "n_lof": 294,
+      "predictors": {
+        "AlphaFold confidence (pLDDT)": {
+          "auroc": 0.757,
+          "ci95": [
+            0.725,
+            0.786
+          ]
+        },
+        "AlphaMissense": {
+          "auroc": 0.907,
+          "ci95": [
+            0.885,
+            0.928
+          ]
+        },
+        "BLOSUM62 (negated)": {
+          "auroc": 0.676,
+          "ci95": [
+            0.643,
+            0.708
+          ]
+        }
+      }
+    }
+  ],
+  "plddt_of_lof_missense": {
+    "median": 94.5,
+    "share_above_70": 0.971
+  },
+  "plddt_of_func_missense": {
+    "median": 90.88,
+    "share_above_70": 0.87
+  },
+  "lof_missense_with_low_rna": {
+    "n": 90,
+    "of": 441,
+    "variants": [
+      "c.5558A>C",
+      "c.5557T>A",
+      "c.5467G>T",
+      "c.5467G>C",
+      "c.5467G>A",
+      "c.5453A>G",
+      "c.5452G>C",
+      "c.5445G>C",
+      "c.5444G>C",
+      "c.5441C>G",
+      "c.5434C>G",
+      "c.5528C>A",
+      "c.5525T>G",
+      "c.5519A>T",
+      "c.5519A>G",
+      "c.5509T>G",
+      "c.5495T>G",
+      "c.5472T>G",
+      "c.5324T>A",
+      "c.5282T>G",
+      "c.5282T>C",
+      "c.5305T>G",
+      "c.5141T>G",
+      "c.5137G>T",
+      "c.5123C>G",
+      "c.5080G>A",
+      "c.5078C>T",
+      "c.5078C>A",
+      "c.5077G>T",
+      "c.5076T>G",
+      "c.5076T>A",
+      "c.5075A>T",
+      "c.5066T>A",
+      "c.5059G>T",
+      "c.5057A>T",
+      "c.5056C>T",
+      "c.5056C>G",
+      "c.5056C>A",
+      "c.5054C>T",
+      "c.5054C>G",
+      "c.5054C>A",
+      "c.5051C>T",
+      "c.5050A>C",
+      "c.5048A>T",
+      "c.5047G>C",
+      "c.5047G>A",
+      "c.5045A>T",
+      "c.5044G>A",
+      "c.5004T>A",
+      "c.4964C>A",
+      "c.5074G>C",
+      "c.5074G>A",
+      "c.5072C>T",
+      "c.5066T>G",
+      "c.4957G>C",
+      "c.4955T>A",
+      "c.289A>C",
+      "c.288C>G",
+      "c.287A>C",
+      "c.284T>C",
+      "c.4988T>G",
+      "c.4988T>A",
+      "c.4987A>T",
+      "c.261G>T",
+      "c.257T>G",
+      "c.254A>G",
+      "c.253G>A",
+      "c.251A>T",
+      "c.250G>A",
+      "c.213G>T",
+      "c.213G>C",
+      "c.212G>T",
+      "c.212G>C",
+      "c.212G>A",
+      "c.211A>T",
+      "c.211A>G",
+      "c.210A>T",
+      "c.196A>T",
+      "c.190T>G",
+      "c.80G>T",
+      "c.80G>C",
+      "c.80G>A",
+      "c.70T>C",
+      "c.53T>G",
+      "c.53T>C",
+      "c.53T>A",
+      "c.49G>C",
+      "c.44T>C",
+      "c.44T>A",
+      "c.35A>C"
+    ]
+  },
+  "lof_called_benign_by_alphamissense": {
+    "n": 35,
+    "of": 441,
+    "examples": [
+      "R1670K (c.5009G>A, AM 0.08, RNA -0.65)",
+      "A1823T (c.5467G>A, AM 0.08, RNA -2.11)",
+      "D1818G (c.5453A>G, AM 0.08, RNA -4.43)",
+      "E1682K (c.5044G>A, AM 0.08, RNA -3.92)",
+      "M1663K (c.4988T>A, AM 0.09, RNA -1.19)",
+      "M1663R (c.4988T>G, AM 0.09, RNA -2.41)",
+      "I1824M (c.5472T>G, AM 0.09, RNA -2.33)",
+      "A1823S (c.5467G>T, AM 0.10, RNA -4.15)",
+      "A1693V (c.5078C>T, AM 0.10, RNA -2.19)",
+      "A1693S (c.5077G>T, AM 0.10, RNA -2.33)"
+    ],
+    "n_low_rna": 27
+  },
+  "all_without_low_rna_lof": {
+    "subset": "missense, FUNC vs LOF, low-RNA LOF removed",
+    "n": 1827,
+    "n_lof": 351,
+    "predictors": {
+      "AlphaFold confidence (pLDDT)": {
+        "auroc": 0.714,
+        "ci95": [
+          0.683,
+          0.742
+        ]
+      },
+      "AlphaMissense": {
+        "auroc": 0.935,
+        "ci95": [
+          0.922,
+          0.946
+        ]
+      },
+      "BLOSUM62 (negated)": {
+        "auroc": 0.719,
+        "ci95": [
+          0.691,
+          0.744
+        ]
+      }
+    }
+  },
+  "func_called_pathogenic_by_alphamissense": {
+    "n": 321,
+    "of": 1476
+  }
+}
