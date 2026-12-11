@@ -259,7 +259,7 @@
     }
   },
   "func_called_pathogenic_by_alphamissense": {
-    "n": 321,
+    "n": 322,
     "of": 1476
   }
 }

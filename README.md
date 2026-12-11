@@ -36,7 +36,7 @@ From `results/summary.json`:
 - AlphaFold confidence alone is about as good as the 1992 substitution table. Almost everything the lab tested sits in confident structure anyway (97% of broken and 87% of working variants have pLDDT above 70), so it can't separate them well.
 - AlphaMissense is much better (0.900).
 - **The surprise:** AlphaMissense calls 35 of the 441 broken variants "likely benign". 27 of those 35 also cut BRCA1's RNA to under half of normal, compared with 90 of all 441 broken variants. Many sit right at exon edges (for example c.5467G>A, the last base of an exon). They probably break splicing, not the protein, so a model that only reads the protein sequence can't see them. Taking the low-RNA variants out raises AlphaMissense to 0.935.
-- It also flags 321 of 1,476 working variants as "likely pathogenic", so it is not a replacement for the lab data.
+- It also flags 322 of 1,476 working variants as "likely pathogenic", so it is not a replacement for the lab data.
 
 ![Lab scores with AlphaFold confidence](results/domains.png)
 

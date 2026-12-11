@@ -115,7 +115,7 @@ def main():
     protein_only = clear[~clear.hgvs_nt.isin(rna_low.hgvs_nt)]
     results["all_without_low_rna_lof"] = evaluate(
         protein_only, "missense, FUNC vs LOF, low-RNA LOF removed")
-    fp = clear[(clear.sge_class == "FUNC") & (clear.alphamissense > 0.564)]
+    fp = clear[(clear.sge_class == "FUNC") & (clear.alphamissense >= 0.564)]
     results["func_called_pathogenic_by_alphamissense"] = {
         "n": int(len(fp)), "of": int((clear.sge_class == "FUNC").sum())}
 
